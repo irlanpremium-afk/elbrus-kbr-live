@@ -84,7 +84,12 @@ export async function onRequestPost(context) {
         chat_id: chatId,
         text: lines.join("\n"),
         parse_mode: "HTML",
-        disable_web_page_preview: true
+        disable_web_page_preview: true,
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: "✅ Взять в работу", callback_data: `take:${id}` }]
+          ]
+        }
       })
     });
 
