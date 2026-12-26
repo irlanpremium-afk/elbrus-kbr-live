@@ -1827,6 +1827,9 @@
     const SERVICES = [
       {
         id: "srv-transfer",
+        partner_id: "partner-transfer-mrv",
+        partner_name: "Трансфер КБР",
+        partner_chat_id: null,
         category: "transfer",
         price: 4500,
         rating: "4.9",
@@ -1846,6 +1849,9 @@
       },
       {
         id: "srv-chegem",
+        partner_id: "partner-jeep-chegem",
+        partner_name: "Джип-туры Чегем",
+        partner_chat_id: null,
         category: "jeep",
         price: 3500,
         rating: "5.0",
@@ -1865,6 +1871,9 @@
       },
       {
         id: "srv-jily",
+        partner_id: "partner-jeep-jilysu",
+        partner_name: "Джип-туры Джилы-Су",
+        partner_chat_id: null,
         category: "jeep",
         price: 4000,
         rating: "4.9",
@@ -1884,6 +1893,9 @@
       },
       {
         id: "srv-glamp",
+        partner_id: "partner-glamp-baksan",
+        partner_name: "Глэмпинг Баксан",
+        partner_chat_id: null,
         category: "stay",
         price: 9500,
         rating: "4.9",
@@ -1903,6 +1915,9 @@
       },
       {
         id: "srv-rental",
+        partner_id: "partner-rental-azau",
+        partner_name: "Прокат Азау",
+        partner_chat_id: null,
         category: "rental",
         price: 1400,
         rating: "4.8",
@@ -1922,6 +1937,9 @@
       },
       {
         id: "srv-nalchik",
+        partner_id: "partner-tour-nalchik",
+        partner_name: "Гид Нальчик",
+        partner_chat_id: null,
         category: "jeep",
         price: 2500,
         rating: "4.9",
@@ -2309,13 +2327,15 @@
     function buildTelegramFallbackUrl(payload) {
       const lines = [
         `🏔 Новая заявка #${payload.id}`,
-        `Услуга: ${payload.service}`,
-        `Дата: ${payload.date}`,
-        `Кол-во: ${payload.qty}`,
-        `Сумма: ${formatRub(payload.total)}`
+        `Услуга: ${payload.service}`
       ];
+      if (payload.partner_name) lines.push(`Партнёр: ${payload.partner_name}`);
+      lines.push(`Дата: ${payload.date}`);
+      lines.push(`Кол-во: ${payload.qty}`);
+      lines.push(`Сумма: ${formatRub(payload.total)}`);
       if (payload.name) lines.push(`Имя: ${payload.name}`);
       lines.push(`Контакт: ${payload.contact}`);
+      lines.push(`Язык: ${(payload.lang || "ru").toUpperCase()}`);
 
       const encoded = encodeURIComponent(lines.join("\n"));
       const username = FALLBACK_TG_USERNAME.replace(/^@/, "").trim();
@@ -2383,6 +2403,9 @@
       const payload = {
         id: bookingId,
         service: state.selectedService.title[state.lang],
+        partner_id: state.selectedService.partner_id || null,
+        partner_name: state.selectedService.partner_name || "",
+        partner_chat_id: state.selectedService.partner_chat_id || null,
         date: dateVal,
         qty: state.bookingQty,
         total: total,

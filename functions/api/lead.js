@@ -44,6 +44,11 @@ export async function onRequestPost(context) {
 
   const id = escapeHtml(body.id || "KBR-NEW");
   const service = escapeHtml(body.service || "—");
+  const partnerId = escapeHtml(body.partner_id || "");
+  const partnerName = escapeHtml(body.partner_name || "");
+  const rawPartnerChatId = body.partner_chat_id !== null && body.partner_chat_id !== undefined
+    ? String(body.partner_chat_id).trim()
+    : "";
   const date = escapeHtml(body.date || "—");
   const qty = Number(body.qty) || 1;
   const total = Number(body.total) || 0;
@@ -59,11 +64,17 @@ export async function onRequestPost(context) {
   const lines = [
     `🏔 <b>Новая заявка #${id}</b>`,
     ``,
-    `<b>Услуга:</b> ${service}`,
-    `<b>Дата:</b> ${date}`,
-    `<b>Количество:</b> ${qty}`,
-    `<b>Сумма:</b> ${total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₽`
+    `<b>Услуга:</b> ${service}`
   ];
+  if (partnerName || partnerId) {
+    const partnerLabel = partnerName && partnerId
+      ? `${partnerName} (${partnerId})`
+      : (partnerName || partnerId);
+    lines.push(`<b>Партнёр:</b> ${partnerLabel}`);
+  }
+  lines.push(`<b>Дата:</b> ${date}`);
+  lines.push(`<b>Количество:</b> ${qty}`);
+  lines.push(`<b>Сумма:</b> ${total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₽`);
 
   if (name) {
     lines.push(`<b>Имя:</b> ${name}`);
@@ -74,6 +85,7 @@ export async function onRequestPost(context) {
   }
   lines.push(`<b>Язык:</b> ${lang}`);
 
+  const messageText = lines.join("\n");
   const tgUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
   try {
@@ -82,7 +94,7 @@ export async function onRequestPost(context) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: lines.join("\n"),
+        text: messageText,
         parse_mode: "HTML",
         disable_web_page_preview: true,
         reply_markup: {
@@ -98,7 +110,27 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: "Telegram API error" }, 502);
     }
 
-    return jsonResponse({ ok: true, id });
+    let partnerDelivered = null;
+    if (/^-?\d+$/.test(rawPartnerChatId) && rawPartnerChatId !== String(chatId).trim()) {
+      try {
+        const pRes = await fetch(tgUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: rawPartnerChatId,
+            text: messageText,
+            parse_mode: "HTML",
+            disable_web_page_preview: true
+          })
+        });
+        const pData = await pRes.json();
+        partnerDelivered = Boolean(pRes.ok && pData.ok);
+      } catch (err) {
+        partnerDelivered = false;
+      }
+    }
+
+    return jsonResponse({ ok: true, id, partner_delivered: partnerDelivered });
   } catch (err) {
     return jsonResponse({ ok: false, error: "Upstream request failed" }, 502);
   }
