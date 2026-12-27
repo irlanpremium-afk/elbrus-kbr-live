@@ -1240,6 +1240,17 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+  
+    .status-unknown { background: rgba(148,163,184,.18); color: #94a3b8; }
+    .weather-wind { font-size: 11px; opacity: .8; margin-top: 2px; }
+    .source-note { font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); margin: 8px 2px 14px; }
+    .source-note a { color: inherit; text-decoration: underline; }
+    a.notify-btn { display: block; text-align: center; text-decoration: none; }
+    .bottom-nav.with-partner { grid-template-columns: repeat(5, 1fr); }
+    .nav-item[hidden] { display: none; }
+    .consent-row { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.4; color: var(--text-secondary); margin: 0 0 12px; }
+    .consent-row input { width: 18px; height: 18px; flex: none; margin: 0; }
+    .consent-row a { color: inherit; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -1275,20 +1286,23 @@
         <div class="weather-banner">
           <div class="weather-top">
             <span data-i18n="weatherTitle">Погода сейчас</span>
-            <span id="last-updated">Обновлено: 12:50</span>
+            <span id="last-updated"></span>
           </div>
           <div class="weather-grid">
             <div class="weather-item">
               <div class="weather-loc" data-i18n="locAzau">Поляна Азау</div>
-              <div class="weather-temp">-3°C</div>
+              <div class="weather-temp" id="temp-azau">—</div>
+              <div class="weather-wind" id="wind-azau"></div>
             </div>
             <div class="weather-item">
               <div class="weather-loc" data-i18n="locGarabashi">Гарабаши</div>
-              <div class="weather-temp">-11°C</div>
+              <div class="weather-temp" id="temp-garabashi">—</div>
+              <div class="weather-wind" id="wind-garabashi"></div>
             </div>
             <div class="weather-item">
               <div class="weather-loc" data-i18n="locNalchik">Нальчик</div>
-              <div class="weather-temp">+4°C</div>
+              <div class="weather-temp" id="temp-nalchik">—</div>
+              <div class="weather-wind" id="wind-nalchik"></div>
             </div>
           </div>
         </div>
@@ -1304,53 +1318,47 @@
           </button>
         </div>
 
-        <!-- Lift 1 -->
-        <div class="card">
+        <div class="card" data-lift="azau-krugozor">
           <div class="lift-card-top">
             <div>
               <div class="lift-name" data-i18n="lift1Name">Азау → Кругозор</div>
               <div class="lift-alt">2350 – 3000 м</div>
             </div>
-            <span class="status-pill status-open" data-i18n="statusOpen">Открыта</span>
+            <span class="status-pill status-unknown" data-lift-pill></span>
           </div>
           <div class="lift-metrics">
-            <span class="lift-metric">⏱ <span data-i18n="queueLabel">Очередь</span>: ~10 <span data-i18n="minUnit">мин</span></span>
-            <span class="lift-metric">💨 <span data-i18n="windLabel">Ветер</span>: 4 <span data-i18n="msUnit">м/с</span></span>
+            <span class="lift-metric" data-lift-note></span>
           </div>
         </div>
 
-        <!-- Lift 2 -->
-        <div class="card">
+        <div class="card" data-lift="krugozor-mir">
           <div class="lift-card-top">
             <div>
               <div class="lift-name" data-i18n="lift2Name">Кругозор → Мир</div>
               <div class="lift-alt">3000 – 3500 м</div>
             </div>
-            <span class="status-pill status-open" data-i18n="statusOpen">Открыта</span>
+            <span class="status-pill status-unknown" data-lift-pill></span>
           </div>
           <div class="lift-metrics">
-            <span class="lift-metric">⏱ <span data-i18n="queueLabel">Очередь</span>: ~15 <span data-i18n="minUnit">мин</span></span>
-            <span class="lift-metric">💨 <span data-i18n="windLabel">Ветер</span>: 7 <span data-i18n="msUnit">м/с</span></span>
+            <span class="lift-metric" data-lift-note></span>
           </div>
         </div>
 
-        <!-- Lift 3 (Closed with notification toggle) -->
-        <div class="card">
+        <div class="card" data-lift="mir-garabashi">
           <div class="lift-card-top">
             <div>
               <div class="lift-name" data-i18n="lift3Name">Мир → Гарабаши</div>
               <div class="lift-alt">3500 – 3847 м</div>
             </div>
-            <span class="status-pill status-closed" data-i18n="statusClosedWind">Закрыта: ветер 19 м/с</span>
+            <span class="status-pill status-unknown" data-lift-pill></span>
           </div>
           <div class="lift-metrics">
-            <span class="lift-metric">⚠️ <span data-i18n="windWarning">Порывы на гребне</span></span>
-            <span class="lift-metric">💨 19 <span data-i18n="msUnit">м/с</span></span>
+            <span class="lift-metric" data-lift-note></span>
           </div>
-          <button class="notify-btn" id="notify-lift-btn">
-            <span id="notify-lift-text" data-i18n="notifyOpen">🔔 Сообщить об открытии</span>
-          </button>
         </div>
+
+        <a class="notify-btn" id="resort-channel-link" href="https://t.me/elbrusresort" target="_blank" rel="noopener noreferrer" data-i18n="resortChannel">Канал курорта «Эльбрус» →</a>
+        <p class="source-note" data-i18n="safetyNote"></p>
 
         <div class="section-header">
           <h2 class="section-title" data-i18n="quickHeading">Быстрый заказ</h2>
@@ -1401,6 +1409,7 @@
           <button class="filter-pill" data-filter="rental" data-i18n="filterRental">Прокат</button>
         </div>
 
+        <p class="source-note" id="catalog-note"></p>
         <div id="services-list"></div>
       </section>
 
@@ -1411,7 +1420,17 @@
           <p data-i18n="cityHeroSub">Проверенные места курортной зоны Долинск, рестораны и термы со скидкой 10% по QR-коду.</p>
         </div>
 
+        <p class="source-note" data-i18n="venuesNote"></p>
         <div id="venues-list"></div>
+      </section>
+
+      <!-- ==================== CLIENT'S OWN REQUESTS ==================== -->
+      <section id="tab-mine" class="tab-pane">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="mineHeading">Мои заявки</h2>
+        </div>
+        <p class="source-note" data-i18n="mineNote"></p>
+        <div id="my-leads"></div>
       </section>
 
       <!-- ==================== TAB 4: PARTNER B2B DEMO ==================== -->
@@ -1473,7 +1492,16 @@
         <span data-i18n="navCity">Нальчик</span>
       </button>
 
-      <button class="nav-item" data-tab="partner">
+      <button class="nav-item" data-tab="mine">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <path d="M8 12h8M8 16h5"/>
+        </svg>
+        <span data-i18n="navMine">Мои заявки</span>
+      </button>
+
+      <button class="nav-item" data-tab="partner" hidden>
         <span class="nav-badge" id="partner-badge">0</span>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="7" width="20" height="14" rx="2"/>
@@ -1527,6 +1555,11 @@
           <span class="total-price" id="modal-total-price">0 ₽</span>
         </div>
 
+        <label class="consent-row">
+          <input type="checkbox" id="booking-consent" />
+          <span><span data-i18n="consentText"></span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="consentLink"></a></span>
+        </label>
+
         <button class="btn-primary btn-full" id="submit-booking-btn" data-i18n="submitBooking">Отправить заявку</button>
       </div>
 
@@ -1545,7 +1578,7 @@
           <a id="fallback-tg-link" class="btn-telegram" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fallbackBtn">Отправить заявку в Telegram →</a>
         </div>
 
-        <button class="btn-primary btn-full" id="go-partner-demo-btn" data-i18n="viewInPartner">Посмотреть в кабинете партнёра →</button>
+        <button class="btn-primary btn-full" id="go-partner-demo-btn" data-i18n="viewMine">Мои заявки →</button>
       </div>
     </div>
   </div>
@@ -1555,7 +1588,7 @@
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <div class="sheet-title" id="qr-venue-name">QR-скидка 10%</div>
+        <div class="sheet-title" id="qr-venue-name">QR</div>
         <button class="close-btn" id="close-qr-btn" aria-label="Close">&times;</button>
       </div>
       <div class="qr-wrap" id="qr-svg-container"></div>
@@ -1574,7 +1607,10 @@
     /* =========================================================
        DEPLOYMENT CONFIG (PUBLIC VALUES ONLY — NO SECRETS!)
        ========================================================= */
-    const API_ENDPOINT = "https://elbrus-kbr-live.pages.dev/api/lead";
+    const BACKEND_ORIGIN = "https://elbrus-kbr-live.pages.dev";
+    const API_BASE = /(^|\.)pages\.dev$|^localhost$/.test(location.hostname) ? "" : BACKEND_ORIGIN;
+    const API_ENDPOINT = API_BASE + "/api/lead";
+    const LIVE_ENDPOINT = API_BASE + "/api/live";
     const FALLBACK_TG_USERNAME = "irlandich";
 
     /* =========================================================
@@ -1606,23 +1642,13 @@
         lift1Name: "Азау → Кругозор",
         lift2Name: "Кругозор → Мир",
         lift3Name: "Мир → Гарабаши",
-        statusOpen: "Открыта",
-        statusClosedWind: "Закрыта: ветер 19 м/с",
-        queueLabel: "Очередь",
         windLabel: "Ветер",
-        minUnit: "мин",
         msUnit: "м/с",
-        windWarning: "Порывы на гребне",
-        notifyOpen: "🔔 Сообщить об открытии",
-        notifyEnabled: "Уведомление включено ✓",
-        toastNotifyOn: "Мы сообщим в Telegram, как только Гарабаши откроется!",
-        toastNotifyOff: "Уведомление отключено",
         toastRefreshed: "Статус канаток обновлён",
         quickHeading: "Быстрый заказ",
         qaTransfer: "Трансфер из Минвод",
         qaJeep: "Джип-туры",
         qaStay: "Глэмпинги",
-        qaRental: "Прокат со скидкой",
         toursHeading: "Туры, трансферы и сервис",
         filterAll: "Все",
         filterTransfer: "Трансфер",
@@ -1631,9 +1657,6 @@
         filterRental: "Прокат",
         selectBtn: "Выбрать",
         cityHeroTitle: "Нальчик • Городской гид и скидки",
-        cityHeroSub: "Проверенные места курортной зоны Долинск, рестораны и термы со скидкой 10% по QR-коду.",
-        verifiedPartner: "Проверено",
-        getQrBtn: "Получить QR-скидку 10%",
         partnerHeading: "Кабинет партнёра (Демо)",
         kpiLeads: "Заявок за месяц",
         kpiQr: "Сканов QR в городе",
@@ -1651,15 +1674,12 @@
         nameLabel: "Ваше имя",
         namePlaceholder: "Имя (необязательно)",
         contactLabel: "Телефон или @Telegram",
-        totalLabel: "Итого к оплате",
         submitBooking: "Отправить заявку",
         sendingBtn: "Отправка...",
         successTitle: "Заявка отправлена!",
         fallbackTitle: "Мгновенная отправка через Telegram",
         fallbackDesc: "Серверная отправка сейчас недоступна — нажмите кнопку ниже, чтобы отправить готовую заявку напрямую менеджеру в Telegram.",
         fallbackBtn: "Отправить заявку в Telegram →",
-        viewInPartner: "Посмотреть в кабинете партнёра →",
-        qrInstruction: "Покажите этот QR на кассе партнёра для получения скидки 10%.",
         doneBtn: "Готово",
         badgeNew: "НОВАЯ",
         badgeAccepted: "Принята ✓",
@@ -1667,7 +1687,40 @@
         contactBtn: "Связаться",
         toastAccepted: "Заявка принята в работу!",
         toastContact: "Открываем чат с клиентом...",
-        toastNeedContact: "Укажите телефон или @Telegram"
+        toastNeedContact: "Укажите телефон или @Telegram",
+        statusOpen: "Открыта",
+        statusClosed: "Закрыта",
+        statusUnknown: "Уточняйте",
+        statusLoading: "Загрузка…",
+        dayOver: "День завершён",
+        liftAt: "По сообщению курорта в",
+        liftNone: "Сегодня данных нет, проверьте канал курорта",
+        liftFail: "Не удалось загрузить, проверьте канал курорта",
+        toastRefreshFail: "Не удалось обновить статус",
+        weatherFail: "Нет данных",
+        resortChannel: "Канал курорта «Эльбрус» →",
+        safetyNote: "Статус берём автоматически из официального канала курорта, он может измениться в любой момент. Погода расчётная: MET Norway. Перед подъёмом уточняйте на месте или по телефону 8 800 200-56-42.",
+        catalogNote: "Каталог наполняется: карточки и цены пока примерные. Точную цену и наличие подтвердит партнёр.",
+        venuesNote: "Скидки пока не действуют: показываем, как будет работать QR-код. Подключаем заведения.",
+        exampleTag: "Пример",
+        soonBadge: "Скоро",
+        getQrBtn: "Посмотреть пример QR",
+        qrInstruction: "Это демонстрация. Скидка пока не действует.",
+        totalLabel: "Ориентировочно",
+        cityHeroSub: "Курортная зона Долинск, рестораны и термы. Скоро здесь появятся скидки по QR-коду.",
+        qaRental: "Прокат снаряжения",
+        mineHeading: "Мои заявки",
+        navMine: "Заявки",
+        mineNote: "Здесь только ваши заявки, они хранятся на этом устройстве. С вами свяжутся по указанному контакту.",
+        mineEmpty: "Заявок пока нет. Выберите услугу в разделе «Туры».",
+        leadSent: "Отправлена",
+        leadNotSent: "Не отправлена",
+        viewMine: "Мои заявки →",
+        priceOnRequest: "Цена по запросу",
+        requestNote: "Подключаем проверенных партнёров. Оставьте заявку: подберём исполнителя и сообщим цену до оплаты.",
+        consentText: "Согласен на обработку имени и контакта для выполнения заявки.",
+        consentLink: "Подробнее",
+        toastNeedConsent: "Отметьте согласие на обработку данных"
       },
       en: {
         subtitle: "Nalchik & Prielbrusye • 24/7",
@@ -1681,23 +1734,13 @@
         lift1Name: "Azau → Krugozor",
         lift2Name: "Krugozor → Mir",
         lift3Name: "Mir → Garabashi",
-        statusOpen: "Open",
-        statusClosedWind: "Closed: wind 19 m/s",
-        queueLabel: "Queue",
         windLabel: "Wind",
-        minUnit: "min",
         msUnit: "m/s",
-        windWarning: "Strong ridge gusts",
-        notifyOpen: "🔔 Notify when open",
-        notifyEnabled: "Alert enabled ✓",
-        toastNotifyOn: "We will alert you on Telegram once Garabashi opens!",
-        toastNotifyOff: "Alert disabled",
         toastRefreshed: "Cable car status refreshed",
         quickHeading: "Quick Booking",
         qaTransfer: "MRV Airport Transfer",
         qaJeep: "Jeep Tours",
         qaStay: "Glamping",
-        qaRental: "Ski Rental -10%",
         toursHeading: "Tours, Transfers & Gear",
         filterAll: "All",
         filterTransfer: "Transfer",
@@ -1706,9 +1749,6 @@
         filterRental: "Rental",
         selectBtn: "Select",
         cityHeroTitle: "Nalchik • City Guide & QR Pass",
-        cityHeroSub: "Verified Dolinsk resort spots, local dining & thermal springs with 10% QR discount.",
-        verifiedPartner: "Verified",
-        getQrBtn: "Get 10% QR Discount",
         partnerHeading: "Partner Dashboard (Demo)",
         kpiLeads: "Monthly leads",
         kpiQr: "City QR scans",
@@ -1726,15 +1766,12 @@
         nameLabel: "Your name",
         namePlaceholder: "Name (optional)",
         contactLabel: "Phone or @Telegram",
-        totalLabel: "Total price",
         submitBooking: "Send Request",
         sendingBtn: "Sending...",
         successTitle: "Request Sent!",
         fallbackTitle: "Instant Telegram Fallback",
         fallbackDesc: "Direct server delivery is unavailable right now — tap below to send your pre-filled booking directly via Telegram.",
         fallbackBtn: "Send Request in Telegram →",
-        viewInPartner: "View in Partner Dashboard →",
-        qrInstruction: "Show this QR code at the partner cashier to get 10% off.",
         doneBtn: "Done",
         badgeNew: "NEW",
         badgeAccepted: "Accepted ✓",
@@ -1742,7 +1779,40 @@
         contactBtn: "Contact",
         toastAccepted: "Lead accepted!",
         toastContact: "Opening client chat...",
-        toastNeedContact: "Please enter phone or @Telegram"
+        toastNeedContact: "Please enter phone or @Telegram",
+        statusOpen: "Open",
+        statusClosed: "Closed",
+        statusUnknown: "Check first",
+        statusLoading: "Loading…",
+        dayOver: "Closed for the day",
+        liftAt: "Resort update at",
+        liftNone: "No data today, check the resort channel",
+        liftFail: "Could not load, check the resort channel",
+        toastRefreshFail: "Could not refresh the status",
+        weatherFail: "No data",
+        resortChannel: "Elbrus resort channel →",
+        safetyNote: "Status is read automatically from the official resort channel and can change at any time. Weather is a forecast model: MET Norway. Before going up, check on site or call 8 800 200-56-42.",
+        catalogNote: "The catalogue is being filled: listings and prices are examples for now. The partner will confirm the exact price and availability.",
+        venuesNote: "Discounts are not active yet: this shows how the QR code will work. We are signing up venues.",
+        exampleTag: "Example",
+        soonBadge: "Soon",
+        getQrBtn: "See a sample QR",
+        qrInstruction: "This is a demo. The discount is not active yet.",
+        totalLabel: "Estimated total",
+        cityHeroSub: "Dolinsk resort area, local dining and thermal springs. QR discounts are coming soon.",
+        qaRental: "Ski Rental",
+        mineHeading: "My requests",
+        navMine: "Requests",
+        mineNote: "Only your own requests are shown here, stored on this device. We will reach you at the contact you gave.",
+        mineEmpty: "No requests yet. Pick a service in the Tours tab.",
+        leadSent: "Sent",
+        leadNotSent: "Not sent",
+        viewMine: "My requests →",
+        priceOnRequest: "Price on request",
+        requestNote: "We are signing up trusted partners. Leave a request: we will find a provider and tell you the price before you pay.",
+        consentText: "I agree to the use of my name and contact to handle this request.",
+        consentLink: "Details",
+        toastNeedConsent: "Please tick the data consent box"
       },
       tr: {
         subtitle: "Nalçik & Elbrus • 7/24",
@@ -1756,23 +1826,13 @@
         lift1Name: "Azau → Krugozor",
         lift2Name: "Krugozor → Mir",
         lift3Name: "Mir → Garabaşi",
-        statusOpen: "Açık",
-        statusClosedWind: "Kapalı: rüzgar 19 m/s",
-        queueLabel: "Sıra",
         windLabel: "Rüzgar",
-        minUnit: "dk",
         msUnit: "m/s",
-        windWarning: "Zirvede sert rüzgar",
-        notifyOpen: "🔔 Açılınca bildir",
-        notifyEnabled: "Bildirim açık ✓",
-        toastNotifyOn: "Garabaşi açıldığında Telegram'dan bildirim alacaksınız!",
-        toastNotifyOff: "Bildirim kapatıldı",
         toastRefreshed: "Teleferik durumu güncellendi",
         quickHeading: "Hızlı Rezervasyon",
         qaTransfer: "MRV Havalimanı Transfer",
         qaJeep: "Jeep Turları",
         qaStay: "Glamping",
-        qaRental: "İndirimli Kayak",
         toursHeading: "Turlar, Transfer ve Kiralama",
         filterAll: "Tümü",
         filterTransfer: "Transfer",
@@ -1781,9 +1841,6 @@
         filterRental: "Kiralama",
         selectBtn: "Seç",
         cityHeroTitle: "Nalçik • Şehir Rehberi & QR",
-        cityHeroSub: "Dolinsk tatil bölgesi, Kafkas restoranları ve termallerde %10 QR indirimi.",
-        verifiedPartner: "Onaylı",
-        getQrBtn: "%10 QR İndirim Al",
         partnerHeading: "İş Ortağı Paneli (Demo)",
         kpiLeads: "Aylık talep",
         kpiQr: "Şehir QR tarama",
@@ -1801,15 +1858,12 @@
         nameLabel: "Adınız",
         namePlaceholder: "Adınız (isteğe bağlı)",
         contactLabel: "Telefon veya @Telegram",
-        totalLabel: "Toplam tutar",
         submitBooking: "Talep Gönder",
         sendingBtn: "Gönderiliyor...",
         successTitle: "Talep Gönderildi!",
         fallbackTitle: "Telegram ile Anında Gönderim",
         fallbackDesc: "Sunucu bağlantısı şu anda yanıt vermiyor — hazır talebinizi doğrudan Telegram üzerinden iletmek için dokunun.",
         fallbackBtn: "Telegram'dan Gönder →",
-        viewInPartner: "Ortak Panelinde Gör →",
-        qrInstruction: "%10 indirim için bu QR kodunu kasada gösterin.",
         doneBtn: "Tamam",
         badgeNew: "YENİ",
         badgeAccepted: "Onaylandı ✓",
@@ -1817,22 +1871,86 @@
         contactBtn: "İletişim",
         toastAccepted: "Talep onaylandı!",
         toastContact: "Müşteri sohbeti açılıyor...",
-        toastNeedContact: "Lütfen telefon veya @Telegram girin"
+        toastNeedContact: "Lütfen telefon veya @Telegram girin",
+        statusOpen: "Açık",
+        statusClosed: "Kapalı",
+        statusUnknown: "Teyit edin",
+        statusLoading: "Yükleniyor…",
+        dayOver: "Bugünlük kapandı",
+        liftAt: "Tesis duyurusu, saat",
+        liftNone: "Bugün veri yok, tesis kanalına bakın",
+        liftFail: "Yüklenemedi, tesis kanalına bakın",
+        toastRefreshFail: "Durum güncellenemedi",
+        weatherFail: "Veri yok",
+        resortChannel: "Elbrus tesisinin kanalı →",
+        safetyNote: "Durum, tesisin resmi kanalından otomatik alınır ve her an değişebilir. Hava durumu model tahminidir: MET Norway. Çıkmadan önce yerinde veya 8 800 200-56-42 numarasından teyit edin.",
+        catalogNote: "Katalog hazırlanıyor: ilanlar ve fiyatlar şimdilik örnektir. Kesin fiyatı ve müsaitliği iş ortağı onaylar.",
+        venuesNote: "İndirimler henüz geçerli değil: QR kodunun nasıl çalışacağını gösteriyoruz.",
+        exampleTag: "Örnek",
+        soonBadge: "Yakında",
+        getQrBtn: "Örnek QR kodunu gör",
+        qrInstruction: "Bu bir demodur. İndirim henüz geçerli değil.",
+        totalLabel: "Tahmini tutar",
+        cityHeroSub: "Dolinsk tatil bölgesi, restoranlar ve termaller. QR indirimleri yakında.",
+        qaRental: "Kayak Kiralama",
+        mineHeading: "Taleplerim",
+        navMine: "Taleplerim",
+        mineNote: "Burada yalnızca sizin talepleriniz görünür ve bu cihazda saklanır. Verdiğiniz iletişim bilgisinden size ulaşacağız.",
+        mineEmpty: "Henüz talep yok. Turlar bölümünden bir hizmet seçin.",
+        leadSent: "Gönderildi",
+        leadNotSent: "Gönderilmedi",
+        viewMine: "Taleplerim →",
+        priceOnRequest: "Fiyat sorunuz",
+        requestNote: "Güvenilir iş ortakları ekliyoruz. Talep bırakın: size uygun hizmeti bulup ödemeden önce fiyatı bildirelim.",
+        consentText: "Talebim için adımın ve iletişim bilgimin işlenmesini kabul ediyorum.",
+        consentLink: "Ayrıntılar",
+        toastNeedConsent: "Lütfen veri onay kutusunu işaretleyin"
       }
     };
 
     /* =========================================================
        MOCK DATA (SERVICES, VENUES, INITIAL LEADS)
        ========================================================= */
-    const SERVICES = [
+    // Partner demo for meetings: open the site with ?partner=1 (or startapp=partner in Telegram).
+    const PARTNER_DEMO = new URLSearchParams(location.search).get("partner") === "1"
+      || Boolean(tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param === "partner");
+
+    // Real cards go here, only after the partner has confirmed the text and the price.
+    // Same fields as in DEMO_SERVICES; partner_id must match a key in PARTNER_CHATS (Cloudflare).
+    const PARTNER_SERVICES = [];
+
+    const requestCard = (category, gradient, title, desc, stepLabel) => ({
+      id: "req-" + category, partner_id: "", partner_name: "", category, price: 0, gradient, title, desc, stepLabel,
+      unit: { ru: "сообщим до оплаты", en: "confirmed before you pay", tr: "ödemeden önce bildirilir" }
+    });
+
+    // Shown in every category that has no confirmed partner yet. Leads go to the owner.
+    const REQUEST_SERVICES = [
+      requestCard("transfer", "linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%)",
+        { ru: "Подберём трансфер", en: "Find me a transfer", tr: "Transfer bulalım" },
+        { ru: "Минводы, Нальчик, Приэльбрусье. Укажите дату, остальное уточним.", en: "Mineralnye Vody, Nalchik, Elbrus area. Give us a date, we will ask the rest.", tr: "Mineralnıye Vodı, Nalçik, Elbrus bölgesi. Tarihi yazın, gerisini sorarız." },
+        { ru: "Количество машин", en: "Vehicles", tr: "Araç sayısı" }),
+      requestCard("jeep", "linear-gradient(135deg, #059669 0%, #0f766e 100%)",
+        { ru: "Подберём джип-тур или гида", en: "Find me a jeep tour or guide", tr: "Jeep turu veya rehber bulalım" },
+        { ru: "Чегем, Джилы-Су, Безенги, Верхняя Балкария, Нальчик.", en: "Chegem, Jily-Su, Bezengi, Upper Balkaria, Nalchik.", tr: "Çegem, Cılı-Su, Bezengi, Yukarı Balkarya, Nalçik." },
+        { ru: "Количество гостей", en: "Guests", tr: "Kişi sayısı" }),
+      requestCard("stay", "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
+        { ru: "Подберём жильё", en: "Find me a place to stay", tr: "Konaklama bulalım" },
+        { ru: "Отели, глэмпинги и гостевые дома в Приэльбрусье, Чегеме и Нальчике.", en: "Hotels, glamping and guest houses near Elbrus, in Chegem and Nalchik.", tr: "Elbrus, Çegem ve Nalçik'te otel, glamping ve misafirhaneler." },
+        { ru: "Количество ночей", en: "Nights", tr: "Gece sayısı" }),
+      requestCard("rental", "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
+        { ru: "Подберём прокат снаряжения", en: "Find me ski gear", tr: "Kayak ekipmanı bulalım" },
+        { ru: "Лыжи, сноуборды и экипировка у канатной дороги.", en: "Skis, snowboards and gear near the lifts.", tr: "Teleferik yakınında kayak, snowboard ve ekipman." },
+        { ru: "Количество дней", en: "Days", tr: "Gün sayısı" })
+    ];
+
+    const DEMO_SERVICES = [
       {
         id: "srv-transfer",
         partner_id: "partner-transfer-mrv",
         partner_name: "Трансфер КБР",
-        partner_chat_id: null,
         category: "transfer",
         price: 4500,
-        rating: "4.9",
         gradient: "linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%)",
         title: {
           ru: "Трансфер Минводы → Поляна Азау",
@@ -1851,10 +1969,8 @@
         id: "srv-chegem",
         partner_id: "partner-jeep-chegem",
         partner_name: "Джип-туры Чегем",
-        partner_chat_id: null,
         category: "jeep",
         price: 3500,
-        rating: "5.0",
         gradient: "linear-gradient(135deg, #059669 0%, #0f766e 100%)",
         title: {
           ru: "Джип-тур: Чегем и перевал Актопрак",
@@ -1873,10 +1989,8 @@
         id: "srv-jily",
         partner_id: "partner-jeep-jilysu",
         partner_name: "Джип-туры Джилы-Су",
-        partner_chat_id: null,
         category: "jeep",
         price: 4000,
-        rating: "4.9",
         gradient: "linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%)",
         title: {
           ru: "Джип-тур: Джилы-Су и Долина Нарзанов",
@@ -1895,10 +2009,8 @@
         id: "srv-glamp",
         partner_id: "partner-glamp-baksan",
         partner_name: "Глэмпинг Баксан",
-        partner_chat_id: null,
         category: "stay",
         price: 9500,
-        rating: "4.9",
         gradient: "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
         title: {
           ru: "Глэмпинг в Баксанском ущелье",
@@ -1917,17 +2029,15 @@
         id: "srv-rental",
         partner_id: "partner-rental-azau",
         partner_name: "Прокат Азау",
-        partner_chat_id: null,
         category: "rental",
         price: 1400,
-        rating: "4.8",
         gradient: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
         title: {
           ru: "Прокат лыж и сноубордов (Азау)",
           en: "Ski & Snowboard Rental (Azau)",
           tr: "Kayak & Snowboard Kiralama (Azau)"
         },
-        unit: { ru: "за день (-10% через бот)", en: "per day (-10% via bot)", tr: "günlük (bot ile %10 indirim)" },
+        unit: { ru: "за день", en: "per day", tr: "günlük" },
         stepLabel: { ru: "Количество дней", en: "Days", tr: "Gün sayısı" },
         desc: {
           ru: "Свежие комплекты 2025/26, сушка ботинок, бесплатная камера хранения у канатки.",
@@ -1939,10 +2049,8 @@
         id: "srv-nalchik",
         partner_id: "partner-tour-nalchik",
         partner_name: "Гид Нальчик",
-        partner_chat_id: null,
         category: "jeep",
         price: 2500,
-        rating: "4.9",
         gradient: "linear-gradient(135deg, #334155 0%, #0f172a 100%)",
         title: {
           ru: "Экскурсия: Нальчик, парк и Кизиловка",
@@ -1958,6 +2066,18 @@
         }
       }
     ];
+
+    // Partners inside a category swap places every day, so nobody is always first.
+    function getServices() {
+      if (PARTNER_DEMO) return DEMO_SERVICES;
+      const day = Math.floor(Date.now() / 86400000);
+      return REQUEST_SERVICES.flatMap((request) => {
+        const real = PARTNER_SERVICES.filter((p) => p.category === request.category);
+        if (!real.length) return [request];
+        const shift = day % real.length;
+        return [...real.slice(shift), ...real.slice(0, shift)];
+      });
+    }
 
     const VENUES = [
       {
@@ -2014,7 +2134,7 @@
         date: "2026-12-27",
         qty: 1,
         total: 4500,
-        contact: "@alexey_msk",
+        contact: "Алексей (пример)",
         status: "new",
         isUserCreated: false
       },
@@ -2024,7 +2144,7 @@
         date: "2026-12-28",
         qty: 2,
         total: 19000,
-        contact: "+7 (916) 442-18-09",
+        contact: "Мария (пример)",
         status: "accepted",
         isUserCreated: false
       },
@@ -2034,7 +2154,7 @@
         date: "2026-12-29",
         qty: 3,
         total: 10500,
-        contact: "@emir_istanbul",
+        contact: "Emir (пример)",
         status: "accepted",
         isUserCreated: false
       }
@@ -2047,7 +2167,10 @@
       lang: "ru",
       activeTab: "live",
       filter: "all",
-      liftNotify: false,
+      lifts: null,
+      liftsFailed: false,
+      weather: null,
+      updatedAt: null,
       unreadPartnerLeads: 0,
       selectedService: null,
       bookingQty: 2,
@@ -2072,6 +2195,10 @@
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
+    function formatPrice(num) {
+      return num ? formatRub(num) : t("priceOnRequest");
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -2087,11 +2214,122 @@
       return d.toISOString().split("T")[0];
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    }
+
+    function formatMskTime(date) {
+      return date.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
+    }
+
     function updateTimestamp() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("last-updated").textContent = `${t("updatedPrefix")}: ${hh}:${mm}`;
+      document.getElementById("last-updated").textContent = state.updatedAt
+        ? `${t("updatedPrefix")}: ${formatMskTime(state.updatedAt)}`
+        : "";
+    }
+
+    /* =========================================================
+       LIVE DATA: LIFTS (resort channel) & WEATHER (MET Norway)
+       ========================================================= */
+    const WEATHER_POINTS = {
+      azau: "lat=43.2655&lon=42.4790&altitude=2350",
+      garabashi: "lat=43.3040&lon=42.4640&altitude=3847",
+      nalchik: "lat=43.4850&lon=43.6070&altitude=500"
+    };
+
+    async function fetchJson(url, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function renderLifts() {
+      const mskHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Moscow" }));
+      document.querySelectorAll("[data-lift]").forEach((card) => {
+        const lift = state.lifts && state.lifts[card.getAttribute("data-lift")];
+        const pill = card.querySelector("[data-lift-pill]");
+        const note = card.querySelector("[data-lift-note]");
+        let cls = "status-unknown";
+        let label = state.liftsFailed ? "statusUnknown" : "statusLoading";
+        let noteText = state.liftsFailed ? t("liftFail") : "";
+        if (lift) {
+          label = "statusUnknown";
+          noteText = lift.at ? `${t("liftAt")} ${formatMskTime(new Date(lift.at))}` : t("liftNone");
+          if (lift.status === "closed") {
+            cls = "status-closed";
+            label = "statusClosed";
+          } else if (lift.status === "open") {
+            // The morning "open" post says nothing about the evening.
+            if (mskHour >= 17) {
+              label = "dayOver";
+            } else {
+              cls = "status-open";
+              label = "statusOpen";
+            }
+          }
+        }
+        pill.className = "status-pill " + cls;
+        pill.textContent = t(label);
+        note.textContent = noteText;
+      });
+    }
+
+    function renderWeather() {
+      Object.keys(WEATHER_POINTS).forEach((id) => {
+        const w = state.weather && state.weather[id];
+        const temp = w ? Math.round(w.temp) : null;
+        document.getElementById("temp-" + id).textContent = w ? `${temp > 0 ? "+" : ""}${temp}°C` : "—";
+        document.getElementById("wind-" + id).textContent = w
+          ? `${t("windLabel")}: ${Math.round(w.wind)} ${t("msUnit")}`
+          : (state.weather ? t("weatherFail") : "");
+      });
+    }
+
+    async function loadLifts() {
+      try {
+        const data = await fetchJson(LIVE_ENDPOINT, 7000);
+        if (!data.ok) throw new Error("source unavailable");
+        state.lifts = data.lifts;
+        state.liftsFailed = false;
+      } catch (e) {
+        state.lifts = null;
+        state.liftsFailed = true;
+      }
+      renderLifts();
+      return !state.liftsFailed;
+    }
+
+    async function loadWeather() {
+      const CACHE_KEY = "elbrus_kbr_weather_v1";
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+      if (!cached || Date.now() - cached.at > 30 * 60 * 1000) {
+        const data = {};
+        await Promise.all(Object.entries(WEATHER_POINTS).map(async ([id, query]) => {
+          try {
+            const json = await fetchJson("https://api.met.no/weatherapi/locationforecast/2.0/compact?" + query, 7000);
+            const now = Date.now();
+            const nearest = json.properties.timeseries.reduce((a, b) =>
+              Math.abs(new Date(b.time) - now) < Math.abs(new Date(a.time) - now) ? b : a);
+            const d = nearest.data.instant.details;
+            data[id] = { temp: d.air_temperature, wind: d.wind_speed };
+          } catch (e) {}
+        }));
+        cached = { at: Date.now(), data };
+        if (Object.keys(data).length === Object.keys(WEATHER_POINTS).length) {
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); } catch (e) {}
+        }
+      }
+      state.weather = cached.data;
+      state.updatedAt = Object.keys(cached.data).length ? new Date(cached.at) : null;
+      renderWeather();
+      updateTimestamp();
     }
 
     /* =========================================================
@@ -2108,19 +2346,21 @@
         el.setAttribute("placeholder", t(key));
       });
 
-      const notifyText = document.getElementById("notify-lift-text");
-      notifyText.textContent = state.liftNotify ? t("notifyEnabled") : t("notifyOpen");
+      renderLifts();
+      renderWeather();
       updateTimestamp();
       renderServices();
       renderVenues();
       renderLeads();
+      renderMyLeads();
+      document.getElementById("catalog-note").textContent = t(PARTNER_DEMO ? "catalogNote" : "requestNote");
     }
 
     function renderServices() {
       const container = document.getElementById("services-list");
       const filtered = state.filter === "all"
-        ? SERVICES
-        : SERVICES.filter((s) => s.category === state.filter);
+        ? getServices()
+        : getServices().filter((s) => s.category === state.filter);
 
       container.innerHTML = filtered.map((srv) => {
         const catKey = "filter" + srv.category.charAt(0).toUpperCase() + srv.category.slice(1);
@@ -2132,7 +2372,7 @@
               </svg>
               <div class="service-badges">
                 <span class="cat-tag">${t(catKey)}</span>
-                <span class="rating-badge">★ ${srv.rating}</span>
+                ${PARTNER_DEMO ? `<span class="rating-badge">${t("exampleTag")}</span>` : ""}
               </div>
               <div class="service-visual-title">${srv.title[state.lang]}</div>
             </div>
@@ -2140,7 +2380,7 @@
               <p class="service-desc">${srv.desc[state.lang]}</p>
               <div class="service-footer">
                 <div class="price-block">
-                  <span class="price-val">${formatRub(srv.price)}</span>
+                  <span class="price-val">${formatPrice(srv.price)}</span>
                   <span class="price-unit">${srv.unit[state.lang]}</span>
                 </div>
                 <button class="btn-primary" type="button">${t("selectBtn")}</button>
@@ -2157,7 +2397,7 @@
         <div class="venue-card">
           <div class="venue-top">
             <div class="venue-title">${v.name[state.lang]}</div>
-            <span class="verified-badge">✓ ${t("verifiedPartner")}</span>
+            <span class="verified-badge">${t("soonBadge")}</span>
           </div>
           <p class="venue-desc">${v.desc[state.lang]}</p>
           <button class="qr-btn" type="button" data-open-qr="${v.id}">
@@ -2180,7 +2420,7 @@
         const badgeHtml = isAccepted
           ? `<span class="badge-accepted">${t("badgeAccepted")}</span>`
           : `<span class="badge-new">${t("badgeNew")}</span>`;
-        const namePart = lead.name ? `<span>${lead.name} • </span>` : "";
+        const namePart = lead.name ? `<span>${escapeHtml(lead.name)} • </span>` : "";
 
         return `
           <div class="lead-card ${!isAccepted ? "is-new" : ""}">
@@ -2190,9 +2430,9 @@
             </div>
             <div class="lead-service">${lead.service}</div>
             <div class="lead-meta">
-              <span>👤 ${namePart}${lead.contact}</span>
+              <span>👤 ${namePart}${escapeHtml(lead.contact)}</span>
               <span>×${lead.qty}</span>
-              <strong>${formatRub(lead.total)}</strong>
+              <strong>${formatPrice(lead.total)}</strong>
             </div>
             <div class="lead-actions">
               <button class="btn-accept" data-accept-lead="${idx}" ${isAccepted ? "disabled" : ""}>
@@ -2205,6 +2445,26 @@
           </div>
         `;
       }).join("");
+    }
+
+    // The client sees only requests made on this device.
+    function renderMyLeads() {
+      const mine = state.leads.filter((lead) => lead.isUserCreated);
+      document.getElementById("my-leads").innerHTML = mine.length ? mine.map((lead) => `
+          <div class="lead-card">
+            <div class="lead-top">
+              <span class="lead-id">#${escapeHtml(lead.id)} • ${escapeHtml(lead.date)}</span>
+              <span class="${lead.delivered === false ? "badge-new" : "badge-accepted"}">${t(lead.delivered === false ? "leadNotSent" : "leadSent")}</span>
+            </div>
+            <div class="lead-service">${escapeHtml(lead.service)}</div>
+            <div class="lead-meta">
+              <span>👤 ${escapeHtml(lead.contact)}</span>
+              <span>×${Number(lead.qty) || 1}</span>
+              <strong>${formatPrice(Number(lead.total) || 0)}</strong>
+            </div>
+            ${lead.delivered === false ? `<a class="btn-telegram" href="${escapeHtml(buildTelegramFallbackUrl(lead))}" target="_blank" rel="noopener noreferrer">${t("fallbackBtn")}</a>` : ""}
+          </div>
+        `).join("") : `<p class="source-note">${t("mineEmpty")}</p>`;
     }
 
     function updatePartnerBadge() {
@@ -2249,22 +2509,17 @@
       });
     });
 
-    document.getElementById("refresh-status-btn").addEventListener("click", function () {
+    document.getElementById("refresh-status-btn").addEventListener("click", async function () {
+      if (this.classList.contains("loading")) return;
       this.classList.add("loading");
-      setTimeout(() => {
-        this.classList.remove("loading");
-        updateTimestamp();
-        showToast(t("toastRefreshed"));
-      }, 650);
+      const [ok] = await Promise.all([loadLifts(), loadWeather()]);
+      this.classList.remove("loading");
+      showToast(t(ok ? "toastRefreshed" : "toastRefreshFail"));
     });
 
-    document.getElementById("notify-lift-btn").addEventListener("click", function () {
-      state.liftNotify = !state.liftNotify;
-      this.classList.toggle("subscribed", state.liftNotify);
-      document.getElementById("notify-lift-text").textContent = state.liftNotify
-        ? t("notifyEnabled")
-        : t("notifyOpen");
-      showToast(state.liftNotify ? t("toastNotifyOn") : t("toastNotifyOff"));
+    document.getElementById("resort-channel-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      openExternalTelegram(e.currentTarget.href);
     });
 
     document.querySelectorAll("[data-jump-filter]").forEach((btn) => {
@@ -2297,11 +2552,11 @@
       if (!state.selectedService) return;
       const total = state.selectedService.price * state.bookingQty;
       document.getElementById("step-count").textContent = state.bookingQty;
-      document.getElementById("modal-total-price").textContent = formatRub(total);
+      document.getElementById("modal-total-price").textContent = formatPrice(total);
     }
 
     function openBookingModal(serviceId) {
-      const srv = SERVICES.find((s) => s.id === serviceId);
+      const srv = getServices().find((s) => s.id === serviceId);
       if (!srv) return;
       state.selectedService = srv;
       state.bookingQty = srv.category === "transfer" ? 1 : 2;
@@ -2332,7 +2587,7 @@
       if (payload.partner_name) lines.push(`Партнёр: ${payload.partner_name}`);
       lines.push(`Дата: ${payload.date}`);
       lines.push(`Кол-во: ${payload.qty}`);
-      lines.push(`Сумма: ${formatRub(payload.total)}`);
+      lines.push(`Сумма: ${payload.total ? formatRub(payload.total) : "по запросу"}`);
       if (payload.name) lines.push(`Имя: ${payload.name}`);
       lines.push(`Контакт: ${payload.contact}`);
       lines.push(`Язык: ${(payload.lang || "ru").toUpperCase()}`);
@@ -2391,6 +2646,11 @@
         return;
       }
 
+      if (!document.getElementById("booking-consent").checked) {
+        showToast(t("toastNeedConsent"));
+        return;
+      }
+
       const dateVal = document.getElementById("booking-date").value || getTomorrowISO();
       const total = state.selectedService.price * state.bookingQty;
       const bookingId = "KBR-" + Math.floor(2000 + Math.random() * 7999);
@@ -2405,14 +2665,14 @@
         service: state.selectedService.title[state.lang],
         partner_id: state.selectedService.partner_id || null,
         partner_name: state.selectedService.partner_name || "",
-        partner_chat_id: state.selectedService.partner_chat_id || null,
         date: dateVal,
         qty: state.bookingQty,
         total: total,
         name: nameVal,
         contact: contact,
         lang: state.lang,
-        tgUser: tgUser
+        tgUser: tgUser,
+        demo: PARTNER_DEMO
       };
 
       submitBtn.disabled = true;
@@ -2450,7 +2710,9 @@
         total: total,
         name: nameVal,
         contact: contact,
+        lang: state.lang,
         status: "new",
+        delivered: deliveredViaApi,
         isUserCreated: true
       };
 
@@ -2462,9 +2724,10 @@
       state.unreadPartnerLeads++;
       updatePartnerBadge();
       renderLeads();
+      renderMyLeads();
 
       document.getElementById("success-booking-id").textContent =
-        `#${bookingId} • ${payload.service} (${formatRub(total)})`;
+        `#${bookingId} • ${payload.service} (${formatPrice(total)})`;
 
       const fallbackWrap = document.getElementById("booking-fallback-wrap");
       const fallbackLink = document.getElementById("fallback-tg-link");
@@ -2487,7 +2750,7 @@
 
     document.getElementById("go-partner-demo-btn").addEventListener("click", () => {
       closeBookingModal();
-      switchTab("partner");
+      switchTab("mine");
     });
 
     /* =========================================================
@@ -2600,7 +2863,13 @@
     /* =========================================================
        INITIAL BOOTSTRAP
        ========================================================= */
+    if (PARTNER_DEMO) {
+      document.querySelector('.nav-item[data-tab="partner"]').hidden = false;
+      document.querySelector(".bottom-nav").classList.add("with-partner");
+    }
     applyTranslations();
+    loadLifts();
+    loadWeather();
   </script>
 </body>
 </html>
