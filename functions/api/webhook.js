@@ -61,6 +61,22 @@ async function handleVendorAnswer(env, cq) {
   });
 }
 
+// Someone pressed Start: greet them and give the owner the chat ID (needed for PARTNER_CHATS).
+async function handleStart(env, msg) {
+  const from = msg.from || {};
+  const name = [from.first_name, from.last_name].filter(Boolean).join(" ").trim() || "без имени";
+  const username = from.username ? ` (@${from.username})` : "";
+  await callTelegram(env.BOT_TOKEN, "sendMessage", {
+    chat_id: msg.chat.id,
+    text: "Здравствуйте! Это «Эльбрус & КБР Live».\n\nТуристам: откройте гид кнопкой меню.\nПартнёрам: всё готово, после добавления карточки ваши заявки будут приходить сюда."
+  });
+  await callTelegram(env.BOT_TOKEN, "sendMessage", {
+    chat_id: env.OWNER_CHAT_ID || env.CHAT_ID,
+    text: `👤 Start в боте: ${escapeHtml(name)}${escapeHtml(username)}\nID чата: <code>${msg.chat.id}</code>`,
+    parse_mode: "HTML"
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const botToken = env.BOT_TOKEN;
@@ -77,6 +93,12 @@ export async function onRequestPost(context) {
   try {
     update = await request.json();
   } catch (err) {
+    return jsonOk();
+  }
+
+  const started = update && update.message;
+  if (started && started.chat && started.chat.type === "private" && /^\/start(\s|$)/.test(started.text || "")) {
+    await handleStart(env, started);
     return jsonOk();
   }
 
