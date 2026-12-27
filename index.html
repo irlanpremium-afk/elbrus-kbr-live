@@ -1989,7 +1989,24 @@
 
     // Real cards go here, only after the partner has confirmed the text and the price.
     // Same fields as in DEMO_SERVICES; partner_id must match a key in PARTNER_CHATS (Cloudflare).
-    const PARTNER_SERVICES = [];
+    const PARTNER_SERVICES = [
+      {
+        id: "srv-paraplan-chegem",
+        partner_id: "paraplan-chegem",
+        partner_name: "Парадром Чегем Параплан Тур",
+        category: "activity",
+        price: 7000,
+        gradient: "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)",
+        title: { ru: "Полёт на параплане в Чегеме", en: "Tandem paragliding in Chegem", tr: "Çegem'de yamaç paraşütü" },
+        unit: { ru: "за 20 полных минут", en: "for a full 20 minutes", tr: "tam 20 dakika" },
+        stepLabel: { ru: "Количество участников", en: "Participants", tr: "Katılımcı sayısı" },
+        desc: {
+          ru: "Полёт с инструктором. 20 полных минут: 7000 ₽, 30 минут: 10 000 ₽, 40 минут: 12 000 ₽. Видео по желанию: 2500 ₽.",
+          en: "Flight with an instructor. A full 20 minutes: 7000 ₽, 30 minutes: 10,000 ₽, 40 minutes: 12,000 ₽. Optional video: 2500 ₽.",
+          tr: "Eğitmenle uçuş. Tam 20 dakika: 7000 ₽, 30 dakika: 10.000 ₽, 40 dakika: 12.000 ₽. İsteğe bağlı video: 2500 ₽."
+        }
+      }
+    ];
 
     const requestCard = (category, gradient, title, desc, stepLabel) => ({
       id: "req-" + category, partner_id: "", partner_name: "", category, price: 0, gradient, title, desc, stepLabel,
