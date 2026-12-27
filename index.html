@@ -1282,6 +1282,12 @@
       <path fill="currentColor" fill-rule="evenodd" d="M22.300 7.900a2 2 0 0 1 3.400 0L41 36a2 2 0 0 1-1.700 3H8.700A2 2 0 0 1 7 36L22.300 7.900zM24 18l-4.500 8h9L24 18zm-4 12v9h8v-9h-8z"/>
       <path fill="currentColor" opacity=".45" d="M4 41h40v2H4z"/>
     </symbol>
+    <symbol id="ic-food" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v11a5 5 0 0 0 10 0V6M17 6v36M36 42V6c-6 3-8 10-8 19h8"/></g></symbol>
+    <symbol id="ic-instructor" viewBox="0 0 48 48"><circle fill="currentColor" cx="29" cy="9" r="5"/><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 17l-9 7 10 6-5 9M26 18l5 8 8 1"/><path d="M6 36l32 8"/></g></symbol>
+    <symbol id="ic-guide" viewBox="0 0 48 48"><path fill="currentColor" opacity=".45" d="M3 42 20 16l8 12 5-7 12 21z"/><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V5"/></g><path fill="currentColor" d="M21 5h13l-4 4.5 4 4.5H21z"/></symbol>
+    <symbol id="ic-thermal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6c-4 5 4 8 0 14M25 6c-4 5 4 8 0 14M34 6c-4 5 4 8 0 14M6 30c4-3 8-3 12 0s8 3 12 0 8-3 12 0M6 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/></g></symbol>
+    <symbol id="ic-activity" viewBox="0 0 48 48"><path fill="currentColor" d="M4 18C10 4 38 4 44 18c-13-5-27-5-40 0z"/><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19l18 15 18-15M24 12v22"/></g><circle fill="currentColor" cx="24" cy="39" r="5"/></symbol>
+    <symbol id="ic-excursion" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24 4a15 15 0 0 1 15 15c0 11-15 25-15 25S9 30 9 19A15 15 0 0 1 24 4zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol>
     <symbol id="ic-rental" viewBox="0 0 48 48">
       <g opacity=".5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M8 9l8 31M40 9l-8 31"/><path d="M12.500 36.500l6-1.600M35.500 36.500l-6-1.600"/></g>
       <path fill="currentColor" d="M17.500 5c2 0 3.300 2.200 3.300 5v29a3 3 0 0 1-6 0V10c0-2.800 1-5 2.700-5zM30.500 5c-2 0-3.300 2.200-3.300 5v29a3 3 0 0 0 6 0V10c0-2.800-1-5-2.700-5z"/>
@@ -1449,6 +1455,12 @@
           <button class="filter-pill" data-filter="jeep" data-i18n="filterJeep">Джип-туры</button>
           <button class="filter-pill" data-filter="stay" data-i18n="filterStay">Жильё</button>
           <button class="filter-pill" data-filter="rental" data-i18n="filterRental">Прокат</button>
+          <button class="filter-pill" data-filter="food" data-i18n="filterFood">Еда</button>
+          <button class="filter-pill" data-filter="instructor" data-i18n="filterInstructor">Инструкторы</button>
+          <button class="filter-pill" data-filter="guide" data-i18n="filterGuide">Горные гиды</button>
+          <button class="filter-pill" data-filter="thermal" data-i18n="filterThermal">Термы</button>
+          <button class="filter-pill" data-filter="activity" data-i18n="filterActivity">Активный отдых</button>
+          <button class="filter-pill" data-filter="excursion" data-i18n="filterExcursion">Экскурсии</button>
         </div>
 
         <p class="source-note" id="catalog-note"></p>
@@ -1697,6 +1709,12 @@
         filterJeep: "Джип-туры",
         filterStay: "Жильё",
         filterRental: "Прокат",
+        filterFood: "Еда",
+        filterInstructor: "Инструкторы",
+        filterGuide: "Горные гиды",
+        filterThermal: "Термы",
+        filterActivity: "Активный отдых",
+        filterExcursion: "Экскурсии",
         selectBtn: "Выбрать",
         cityHeroTitle: "Нальчик • Городской гид и скидки",
         partnerHeading: "Кабинет партнёра (Демо)",
@@ -1789,6 +1807,12 @@
         filterJeep: "Jeep Tours",
         filterStay: "Stays",
         filterRental: "Rental",
+        filterFood: "Food",
+        filterInstructor: "Instructors",
+        filterGuide: "Mountain guides",
+        filterThermal: "Hot springs",
+        filterActivity: "Activities",
+        filterExcursion: "Excursions",
         selectBtn: "Select",
         cityHeroTitle: "Nalchik • City Guide & QR Pass",
         partnerHeading: "Partner Dashboard (Demo)",
@@ -1881,6 +1905,12 @@
         filterJeep: "Jeep Turu",
         filterStay: "Konaklama",
         filterRental: "Kiralama",
+        filterFood: "Yemek",
+        filterInstructor: "Eğitmenler",
+        filterGuide: "Dağ rehberleri",
+        filterThermal: "Kaplıcalar",
+        filterActivity: "Aktiviteler",
+        filterExcursion: "Geziler",
         selectBtn: "Seç",
         cityHeroTitle: "Nalçik • Şehir Rehberi & QR",
         partnerHeading: "İş Ortağı Paneli (Demo)",
@@ -1983,7 +2013,31 @@
       requestCard("rental", "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
         { ru: "Подберём прокат снаряжения", en: "Find me ski gear", tr: "Kayak ekipmanı bulalım" },
         { ru: "Лыжи, сноуборды и экипировка у канатной дороги.", en: "Skis, snowboards and gear near the lifts.", tr: "Teleferik yakınında kayak, snowboard ve ekipman." },
-        { ru: "Количество дней", en: "Days", tr: "Gün sayısı" })
+        { ru: "Количество дней", en: "Days", tr: "Gün sayısı" }),
+      requestCard("food", "linear-gradient(135deg, #e11d48 0%, #be123c 100%)",
+        { ru: "Подберём кафе или ресторан", en: "Find me a cafe or restaurant", tr: "Kafe veya restoran bulalım" },
+        { ru: "Кавказская кухня и кафе в Нальчике и Приэльбрусье.", en: "Caucasian food and cafes in Nalchik and the Elbrus area.", tr: "Nalçik ve Elbrus bölgesinde Kafkas mutfağı ve kafeler." },
+        { ru: "Количество гостей", en: "Guests", tr: "Kişi sayısı" }),
+      requestCard("instructor", "linear-gradient(135deg, #0891b2 0%, #0e7490 100%)",
+        { ru: "Подберём инструктора", en: "Find me a ski instructor", tr: "Kayak eğitmeni bulalım" },
+        { ru: "Лыжи и сноуборд для взрослых и детей.", en: "Skiing and snowboarding for adults and children.", tr: "Yetişkinler ve çocuklar için kayak ve snowboard." },
+        { ru: "Количество учеников", en: "Students", tr: "Öğrenci sayısı" }),
+      requestCard("guide", "linear-gradient(135deg, #475569 0%, #1e293b 100%)",
+        { ru: "Подберём горного гида", en: "Find me a mountain guide", tr: "Dağ rehberi bulalım" },
+        { ru: "Восхождения на Эльбрус и горные маршруты с гидом.", en: "Elbrus ascents and mountain routes with a guide.", tr: "Rehber eşliğinde Elbrus tırmanışı ve dağ rotaları." },
+        { ru: "Количество участников", en: "Participants", tr: "Katılımcı sayısı" }),
+      requestCard("thermal", "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)",
+        { ru: "Термальные источники", en: "Hot springs trip", tr: "Kaplıca gezisi" },
+        { ru: "Гедуко, Аушигер и другие: поможем с поездкой.", en: "Geduko, Aushiger and others: we help arrange the visit.", tr: "Geduko, Aushiger ve diğerleri: ziyareti ayarlıyoruz." },
+        { ru: "Количество гостей", en: "Guests", tr: "Kişi sayısı" }),
+      requestCard("activity", "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)",
+        { ru: "Подберём активный отдых", en: "Find me an activity", tr: "Aktivite bulalım" },
+        { ru: "Параплан, конные прогулки, снегоходы.", en: "Paragliding, horse riding, snowmobiles.", tr: "Yamaç paraşütü, at gezisi, kar motosikleti." },
+        { ru: "Количество участников", en: "Participants", tr: "Katılımcı sayısı" }),
+      requestCard("excursion", "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)",
+        { ru: "Подберём экскурсию", en: "Find me an excursion", tr: "Gezi bulalım" },
+        { ru: "Нальчик, Долинск, Голубые озёра и другие места КБР.", en: "Nalchik, Dolinsk, Blue Lakes and more.", tr: "Nalçik, Dolinsk, Mavi Göller ve daha fazlası." },
+        { ru: "Количество гостей", en: "Guests", tr: "Kişi sayısı" })
     ];
 
     const DEMO_SERVICES = [
