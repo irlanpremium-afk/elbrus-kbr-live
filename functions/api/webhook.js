@@ -68,7 +68,7 @@ async function handleStart(env, msg) {
   const username = from.username ? ` (@${from.username})` : "";
   await callTelegram(env.BOT_TOKEN, "sendMessage", {
     chat_id: msg.chat.id,
-    text: "Здравствуйте! Это «Эльбрус & КБР Live».\n\nТуристам: откройте гид кнопкой меню.\nПартнёрам: всё готово, после добавления карточки ваши заявки будут приходить сюда."
+    text: "Здравствуйте! Это «Туризм Кавказ».\n\nТуристам: откройте гид кнопкой меню.\nПартнёрам: всё готово, после добавления карточки ваши заявки будут приходить сюда."
   });
   await callTelegram(env.BOT_TOKEN, "sendMessage", {
     chat_id: env.OWNER_CHAT_ID || env.CHAT_ID,
